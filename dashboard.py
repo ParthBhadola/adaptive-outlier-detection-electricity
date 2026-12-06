@@ -432,7 +432,7 @@ elif page == "Weather":
         missing("phase9_weather_ablation.csv", "09_weather_integration.py")
     else:
         split = st.radio("Split", ["val", "test"], horizontal=True)
-        d = wa[wa["split"] == split]
+        d = wa[wa["split"].str.startswith(split)]
         st.altair_chart(alt.Chart(d).mark_bar().encode(
             x=alt.X("MAE:Q", title="MAE (MW)"), y=alt.Y("model:N", sort="x", title=None, axis=alt.Axis(labelLimit=340)),
             color=alt.Color("weather_mode:N", legend=alt.Legend(orient="top", title=None)),
