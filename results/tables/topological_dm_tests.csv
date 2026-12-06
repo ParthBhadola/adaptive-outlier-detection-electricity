@@ -1,0 +1,8 @@
+model_1,model_2,MAE_1,MAE_2,delta_MAE_1_minus_2,DM_stat,p_value,model_1_better_p05
+gbm_hybrid_compact,gbm_conv_compact,1704.36,1651.77,52.59,3.7137,0.00020423977144967687,False
+gbm_hybrid_full,gbm_conv_full,1734.4,1683.99,50.41,3.1749,0.0014987594696154183,False
+gbm_hybrid_compact,seasonal_naive_168h,1704.36,3312.02,-1607.66,-17.7755,0.0,True
+gbm_hybrid_compact,naive_24h,1704.36,2136.96,-432.59,-9.3224,0.0,True
+gbm_hybrid_compact,ridge_conv,1704.36,1778.18,-73.81,-2.8389,0.004527089981133603,True
+gbm_conv_compact,gbm_tda_cal,1651.77,2957.05,-1305.27,-20.3187,0.0,True
+ridge_conv_tda,ridge_conv,1776.19,1778.18,-1.99,-0.6011,0.5477641029639262,False

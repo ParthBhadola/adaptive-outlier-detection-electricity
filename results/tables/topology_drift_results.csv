@@ -1,0 +1,16 @@
+representation,series,description,method,detection_date,in_test_2017_2018,mean_2011_2014,mean_2015_2016,mean_2017_2018
+raw_load,actual,Raw daily load (MW),Page-Hinkley (ONLINE),2015-12-22,False,31752.1167,31524.1494,31070.2719
+raw_load,actual,Raw daily load (MW),Page-Hinkley (ONLINE),2016-09-10,False,31752.1167,31524.1494,31070.2719
+oos_residuals,residual,OOS daily mean residual (MW),Page-Hinkley (ONLINE),2016-09-09,False,-144.8391,-100.3975,-123.2006
+oos_residuals,residual,OOS daily mean residual (MW),Page-Hinkley (ONLINE),2018-01-05,True,-144.8391,-100.3975,-123.2006
+oos_abs_error,abs_error,OOS daily MAE (MW),Page-Hinkley (ONLINE),2015-08-08,False,1587.3663,1637.9416,1854.9128
+oos_abs_error,abs_error,OOS daily MAE (MW),Page-Hinkley (ONLINE),2016-09-25,False,1587.3663,1637.9416,1854.9128
+oos_abs_error,abs_error,OOS daily MAE (MW),Page-Hinkley (ONLINE),2018-01-14,True,1587.3663,1637.9416,1854.9128
+topology,tda_h1_max_persistence,TDA H1 max persistence,Page-Hinkley (ONLINE),2015-07-16,False,1.1556,1.1631,1.1358
+topology,tda_h1_max_persistence,TDA H1 max persistence,Page-Hinkley (ONLINE),2016-05-30,False,1.1556,1.1631,1.1358
+topology,tda_h1_max_persistence,TDA H1 max persistence,Page-Hinkley (ONLINE),2016-08-16,False,1.1556,1.1631,1.1358
+topology,tda_h1_max_persistence,TDA H1 max persistence,Page-Hinkley (ONLINE),2017-07-07,True,1.1556,1.1631,1.1358
+topology,tda_h1_max_persistence,TDA H1 max persistence,Page-Hinkley (ONLINE),2017-09-20,True,1.1556,1.1631,1.1358
+topology,tda_h1_total_persistence,TDA H1 total persistence,none,none,False,21.3024,21.3379,22.0412
+topology,tda_h1_landscape_l1,TDA H1 landscape L1,none,none,False,1.7419,1.8173,1.9442
+topology,tda_h1_persistence_entropy,TDA H1 persistence entropy,none,none,False,4.5943,4.5661,4.5466

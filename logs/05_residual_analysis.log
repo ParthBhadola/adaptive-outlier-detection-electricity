@@ -1,0 +1,62 @@
+
+==============================================================================
+1. FROZEN MODEL & RESIDUAL GENERATION
+==============================================================================
+  [loaded model] models/gbm_h24_compact.joblib (Phase 4 selection, val MAE 1648.84)
+  [saved model]  models/gbm_h24_compact_frozen.joblib (identical copy used by Phases 7 and 10)
+
+Frozen gbm_h24_compact performance (train-fitted, evaluated on eval_ok hours):
+                    split  n_eval     MAE    RMSE  MAPE_%     R2  bias_MW  MAE_peak_hours
+   validation (2015-2016)   17540 1648.84 2277.35   5.113 0.8841  -121.71         3135.51
+held_out_test (2017-2018)   13893 1861.58 2499.02   5.908 0.8335  -179.81         3087.79
+  [saved table]  results/tables/phase5_frozen_test_evaluation.csv
+  [saved data]   data\processed\residuals_h24.csv.gz  (145056, 14)
+
+==============================================================================
+2. VALIDATION RESIDUAL DIAGNOSTICS (2015–2016, eval_ok)
+==============================================================================
+         metric       value
+          count  17540.0000
+        mean_MW   -121.7100
+         std_MW   2274.1600
+      median_MW   -315.5300
+         MAD_MW   1141.4200
+  scaled_MAD_MW   1692.2800
+       skewness      0.2960
+excess_kurtosis      2.6390
+          P1_MW  -6078.2500
+          P5_MW  -3420.1300
+         P95_MW   3911.1500
+         P99_MW   6686.2900
+         min_MW -12698.6000
+         max_MW  12747.4000
+       acf_lag1      0.9752
+      acf_lag24      0.0954
+     acf_lag168      0.0300
+  [saved table]  results/tables/residual_summary_stats.csv
+  [saved table]  results/tables/residual_largest_positive.csv
+  [saved table]  results/tables/residual_largest_negative.csv
+
+Top 5 positive validation residuals (actual > predicted):
+       period_start  PJME_MW    predicted     residual
+2016-09-10 15:00:00  50253.0 37505.598202 12747.401798
+2016-09-10 13:00:00  49136.0 36401.608601 12734.391399
+2016-09-10 14:00:00  49988.0 37369.571411 12618.428589
+2016-09-10 16:00:00  50249.0 38179.438459 12069.561541
+2016-09-10 12:00:00  47539.0 36275.310709 11263.689291
+
+Top 5 negative validation residuals (actual < predicted):
+       period_start  PJME_MW    predicted      residual
+2016-09-15 16:00:00  36206.0 48904.604674 -12698.604674
+2016-09-24 17:00:00  29135.0 41129.313390 -11994.313390
+2016-09-15 15:00:00  35814.0 47721.187793 -11907.187793
+2016-09-15 14:00:00  35222.0 47065.854777 -11843.854777
+2016-06-08 14:00:00  29956.0 41721.251187 -11765.251187
+
+==============================================================================
+3. RESIDUAL FIGURES
+==============================================================================
+  [saved figure] results/figures/phase5_residual_diagnostics.png
+  [saved figure] results/figures/phase5_residual_rolling_and_calendar.png
+
+Phase 5 complete.

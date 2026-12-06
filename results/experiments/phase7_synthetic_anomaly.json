@@ -1,0 +1,14 @@
+{
+  "experiment_id": "phase7_synthetic_anomaly_evaluation",
+  "timestamp": "2026-12-06T19:38:21.540567",
+  "design": "2-fold by year (calibrate on clean year A, evaluate corrupted year B)",
+  "n_seeds": 10,
+  "episodes_per_run": 15,
+  "echo_exclusion_hours": "t+24..t+191 and t+336",
+  "landscape_grid": [
+    0.0,
+    3.1412500858306887
+  ],
+  "tda_stride_h": 3,
+  "random_seed": 42
+}

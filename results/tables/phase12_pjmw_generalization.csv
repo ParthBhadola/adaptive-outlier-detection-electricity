@@ -1,0 +1,12 @@
+dataset,task,split,model,MAE,RMSE,MAPE_%,R2,DM_stat_hyb_vs_conv,DM_p_hyb_vs_conv
+PJMW,H24_forecast,val (2015-2016),seasonal_naive_168h,580.98,776.26,10.199,0.4689,,
+PJMW,H24_forecast,val (2015-2016),naive_24h,377.53,509.17,6.656,0.7715,,
+PJMW,H24_forecast,val (2015-2016),gbm_conv_compact,293.46,404.11,5.104,0.8561,,
+PJMW,H24_forecast,val (2015-2016),gbm_hybrid_compact,300.8,414.25,5.232,0.8488,2.402,0.016287898194415673
+PJMW,H24_forecast,test (2017-2018),seasonal_naive_168h,611.65,811.41,10.626,0.315,,
+PJMW,H24_forecast,test (2017-2018),naive_24h,382.86,503.38,6.756,0.7364,,
+PJMW,H24_forecast,test (2017-2018),gbm_conv_compact,318.47,433.18,5.488,0.8048,,
+PJMW,H24_forecast,test (2017-2018),gbm_hybrid_compact,337.43,461.1,5.825,0.7788,4.472,7.753790584041909e-06
+PJMW,H24_early_warning_Q99,test (2017-2018),gbm_conv_compact_clf,,,,0.2797,,
+PJMW,H24_early_warning_Q99,test (2017-2018),gbm_hybrid_compact_clf,,,,0.2384,,
+PJMW,H24_early_warning_Q99,test (2017-2018),naive_lag24_score,,,,0.501,,

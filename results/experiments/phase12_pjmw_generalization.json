@@ -1,0 +1,10 @@
+{
+  "experiment_id": "phase12_generalization_ablation_pjmw",
+  "timestamp": "2026-12-06T19:26:29.669642",
+  "q99_pjmw_train_MW": 7949.0,
+  "early_warning_test_pr_auc_conv": 0.2797265942209417,
+  "early_warning_test_pr_auc_hybrid": 0.2383902093848345,
+  "early_warning_test_pr_auc_naive_lag24": 0.5009701434905333,
+  "cleaning": "implausible <1000 MW replaced + interpolated; Phase 0 spike rule flags excluded from eval",
+  "random_seed": 42
+}

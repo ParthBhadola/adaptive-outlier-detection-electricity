@@ -1,0 +1,54 @@
+
+==============================================================================
+1. ASSEMBLE OUT-OF-SAMPLE DAILY SERIES (2011–2018)
+==============================================================================
+  walk-forward 2017: trained on 131,160 rows before 2017
+  walk-forward 2018: trained on 139,920 rows before 2018
+Daily OOS aligned series: 2,771 days (2011-01-01 -> 2018-08-02)
+Page-Hinkley calibration prefix (2011–2014): 1461 days
+C:\Users\admin\Downloads\Forecasting\08_drift_topology_analysis.py:268: Pandas4Warning: DatetimeIndex.dayofyear is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_year instead.
+  doy = daily.index.dayofyear.to_numpy()
+C:\Users\admin\Downloads\Forecasting\08_drift_topology_analysis.py:273: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  X_cal.append((daily.index.dayofweek == dw).astype(float))
+C:\Users\admin\Downloads\Forecasting\08_drift_topology_analysis.py:273: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  X_cal.append((daily.index.dayofweek == dw).astype(float))
+C:\Users\admin\Downloads\Forecasting\08_drift_topology_analysis.py:273: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  X_cal.append((daily.index.dayofweek == dw).astype(float))
+C:\Users\admin\Downloads\Forecasting\08_drift_topology_analysis.py:273: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  X_cal.append((daily.index.dayofweek == dw).astype(float))
+C:\Users\admin\Downloads\Forecasting\08_drift_topology_analysis.py:273: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  X_cal.append((daily.index.dayofweek == dw).astype(float))
+C:\Users\admin\Downloads\Forecasting\08_drift_topology_analysis.py:273: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  X_cal.append((daily.index.dayofweek == dw).astype(float))
+
+==============================================================================
+2. DETECT STRUCTURAL CHANGES & DRIFT ACROSS REPRESENTATIONS
+==============================================================================
+  actual                     | 11-14=31752.117  15-16=31524.149  17-18=31070.272  | AR(1)=0.78  PELT penalty=127.9  PH lambda=71.5
+    PELT (OFFLINE, n= 0)       : []
+    Page-Hinkley (ONLINE, n= 2): ['2015-12-22', '2016-09-10']
+  residual                   | 11-14=-144.839  15-16=-100.397  17-18=-123.201  | AR(1)=0.35  PELT penalty=32.9  PH lambda=21.2
+    PELT (OFFLINE, n= 0)       : []
+    Page-Hinkley (ONLINE, n= 2): ['2016-09-09', '2018-01-05']
+  abs_error                  | 11-14=1587.366  15-16=1637.942  17-18=1854.913  | AR(1)=0.36  PELT penalty=33.4  PH lambda=26.2
+    PELT (OFFLINE, n= 0)       : []
+    Page-Hinkley (ONLINE, n= 3): ['2015-08-08', '2016-09-25', '2018-01-14']
+  tda_h1_max_persistence     | 11-14=   1.156  15-16=   1.163  17-18=   1.136  | AR(1)=0.88  PELT penalty=249.0  PH lambda=53.9
+    PELT (OFFLINE, n= 0)       : []
+    Page-Hinkley (ONLINE, n= 5): ['2015-07-16', '2016-05-30', '2016-08-16', '2017-07-07', '2017-09-20']
+  tda_h1_total_persistence   | 11-14=  21.302  15-16=  21.338  17-18=  22.041  | AR(1)=0.91  PELT penalty=338.2  PH lambda=55.8
+    PELT (OFFLINE, n= 0)       : []
+    Page-Hinkley (ONLINE, n= 0): []
+  tda_h1_landscape_l1        | 11-14=   1.742  15-16=   1.817  17-18=   1.944  | AR(1)=0.89  PELT penalty=285.4  PH lambda=65.1
+    PELT (OFFLINE, n= 0)       : []
+    Page-Hinkley (ONLINE, n= 0): []
+  tda_h1_persistence_entropy | 11-14=   4.594  15-16=   4.566  17-18=   4.547  | AR(1)=0.93  PELT penalty=442.8  PH lambda=104.5
+    PELT (OFFLINE, n= 0)       : []
+    Page-Hinkley (ONLINE, n= 0): []
+  [saved table]  results/tables/topology_drift_results.csv
+
+==============================================================================
+3. PLOT DRIFT & CHANGEPOINTS ACROSS REPRESENTATIONS
+==============================================================================
+  [saved figure] results/figures/phase8_drift_topology_comparison.png
+  [saved json]   results/experiments/phase8_drift_topology.json

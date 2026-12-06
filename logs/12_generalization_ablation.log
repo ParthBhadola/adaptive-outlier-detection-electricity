@@ -1,0 +1,40 @@
+
+==============================================================================
+1. AUDIT & CLEAN PJMW_hourly.csv
+==============================================================================
+PJMW cleaned rows: 143,232 (2002-04-01 01:00:00 -> 2018-08-03 00:00:00)
+  dup_averaged=4, imputed=31, implausible(<1000MW, replaced)=1, suspicious spikes (flagged)=3
+
+==============================================================================
+2. BUILD H24 CONVENTIONAL + FROZEN TDA FEATURES (PJMW)
+==============================================================================
+C:\Users\admin\Downloads\Forecasting\12_generalization_ablation.py:182: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  cal["day_of_week"] = ps.dayofweek
+C:\Users\admin\Downloads\Forecasting\12_generalization_ablation.py:183: Pandas4Warning: DatetimeIndex.dayofyear is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_year instead.
+  cal["day_of_year"] = ps.dayofyear
+C:\Users\admin\Downloads\Forecasting\12_generalization_ablation.py:185: Pandas4Warning: DatetimeIndex.dayofweek is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  cal["is_weekend"] = (ps.dayofweek >= 5).astype(int)
+Computed 23,817 PJMW PH windows in 394.39s (min_lag=24h)
+PJMW splits: train=111,433, val=17,544, test=13,896
+
+==============================================================================
+3. PJMW FORECASTING GENERALIZATION (FROZEN PROTOCOL)
+==============================================================================
+PJMW H24 Early-Warning PR-AUC (test, Q99=7,949 MW): Conv=0.2797 vs Conv+TDA=0.2384  (naive lag_24 = 0.5010)
+
+PJMW Generalization Table (note: R2 column holds PR-AUC for early_warning rows):
+dataset                  task            split                  model    MAE   RMSE  MAPE_%     R2  DM_stat_hyb_vs_conv  DM_p_hyb_vs_conv
+   PJMW          H24_forecast  val (2015-2016)    seasonal_naive_168h 580.98 776.26  10.199 0.4689                  NaN               NaN
+   PJMW          H24_forecast  val (2015-2016)              naive_24h 377.53 509.17   6.656 0.7715                  NaN               NaN
+   PJMW          H24_forecast  val (2015-2016)       gbm_conv_compact 293.46 404.11   5.104 0.8561                  NaN               NaN
+   PJMW          H24_forecast  val (2015-2016)     gbm_hybrid_compact 300.80 414.25   5.232 0.8488                2.402          0.016288
+   PJMW          H24_forecast test (2017-2018)    seasonal_naive_168h 611.65 811.41  10.626 0.3150                  NaN               NaN
+   PJMW          H24_forecast test (2017-2018)              naive_24h 382.86 503.38   6.756 0.7364                  NaN               NaN
+   PJMW          H24_forecast test (2017-2018)       gbm_conv_compact 318.47 433.18   5.488 0.8048                  NaN               NaN
+   PJMW          H24_forecast test (2017-2018)     gbm_hybrid_compact 337.43 461.10   5.825 0.7788                4.472          0.000008
+   PJMW H24_early_warning_Q99 test (2017-2018)   gbm_conv_compact_clf    NaN    NaN     NaN 0.2797                  NaN               NaN
+   PJMW H24_early_warning_Q99 test (2017-2018) gbm_hybrid_compact_clf    NaN    NaN     NaN 0.2384                  NaN               NaN
+   PJMW H24_early_warning_Q99 test (2017-2018)      naive_lag24_score    NaN    NaN     NaN 0.5010                  NaN               NaN
+  [saved table]  results/tables/phase12_pjmw_generalization.csv
+  [saved figure] results/figures/phase12_pjmw_generalization.png
+  [saved json]   results/experiments/phase12_pjmw_generalization.json

@@ -1,0 +1,22 @@
+{
+  "experiment_id": "phase6_anomaly_detection",
+  "timestamp": "2026-12-06T19:08:38.618205",
+  "val_mean_resid": -121.71349475484605,
+  "val_std_resid": 2274.1591523948346,
+  "alert_quantile": 0.99,
+  "thresholds_val_calibrated": {
+    "score_static_z": 3.3023995250491356,
+    "score_rolling_z": 3.2670975784312746,
+    "score_rolling_mad": 4.138996473652654,
+    "score_ewma": 8.814499284794586,
+    "score_cusum": 89.54611232981135,
+    "score_isoforest": 9.921127504600169e-17,
+    "topo_d_h1_total": 1.5324347019195557,
+    "topo_d_landscape_l1": 0.29103265207501683,
+    "topo_d_h1_max": 0.2811121940612793,
+    "topo_landscape_l2_dist": 1.8748510495224942,
+    "topo_h1_wasserstein": 6.053311450413188,
+    "topo_multivar_z": 2.6683958749135805
+  },
+  "random_seed": 42
+}

@@ -1,0 +1,5 @@
+model_1,model_2,DM_stat,p_value,model_1_better
+gbm_h24_compact,seasonal_naive_168h,-18.435,0.0,True
+gbm_h24_compact,naive_24h,-10.463,0.0,True
+gbm_h24_compact,ridge_h24,-5.071,3.9624416969807896e-07,True
+gbm_h24_compact,gbm_h24_full,-2.836,0.004565655784368072,True

@@ -1,0 +1,17 @@
+# Core pipeline (Python 3.11-3.13)
+numpy>=2.0
+pandas>=2.2
+scipy>=1.13
+scikit-learn>=1.5
+statsmodels>=0.14
+matplotlib>=3.9
+joblib>=1.4
+# Topology (TDA)
+ripser>=0.6.10
+persim>=0.3.7
+# Dashboard
+streamlit>=1.50
+altair>=5.0
+# Optional: if installed, Phase 4/4E use them instead of scikit-learn's gradient boosting
+# xgboost
+# lightgbm

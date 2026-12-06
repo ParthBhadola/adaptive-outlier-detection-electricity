@@ -1,0 +1,12 @@
+model,family,features,MAE,RMSE,MAPE_%,sMAPE_%,R2,bias_MW,MAE_peak_hours,fit_s,predict_s,n,note
+gbm_conv_compact,gbm,Conv Compact (23),1651.7724,2277.0463,5.1216,5.0906,0.8841,-115.6116,3156.8457,3.83,0.112,17540,"sklearn_hgb, d=4, iters=1000"
+gbm_conv_full,gbm,Conv Full (31),1683.9883,2300.376,5.243,5.2101,0.8817,-131.8627,3165.7832,3.96,0.128,17540,"sklearn_hgb, d=4, iters=1000"
+gbm_hybrid_compact,gbm,Conv Compact + TDA (36),1704.3622,2323.4721,5.2888,5.2586,0.8793,-101.8534,3325.9029,4.59,0.114,17540,"sklearn_hgb, d=4, iters=1000"
+gbm_hybrid_full,gbm,Conv Full + TDA (44),1734.3959,2346.0297,5.4086,5.3639,0.877,-181.5874,3337.5502,7.07,0.137,17540,"sklearn_hgb, d=8, iters=1000"
+gbm_hybrid_full_d4,gbm_fixed_depth,gbm_hybrid_full fixed d=4,1738.1436,2354.1683,5.4154,5.3788,0.8761,-127.5213,3303.0295,5.15,0.122,17540,matched depth=4
+ridge_conv_tda,ridge,Conv Full + TDA (44),1776.1883,2347.621,5.5413,5.4968,0.8768,-205.0022,3302.8407,0.41,0.0,17540,alpha=100
+ridge_conv,ridge,Conv Full (31),1778.1763,2348.4387,5.55,5.5059,0.8767,-210.7387,3332.6135,0.39,0.0,17540,alpha=100
+naive_24h,naive,lag_24,2136.9555,2935.8816,6.6776,6.6738,0.8073,-4.2255,3326.4844,0.0,0.0,17540,y(t-24)
+gbm_tda_cal,gbm,TDA + Calendar (29),2957.0451,3734.8884,9.4214,9.1276,0.6882,-1018.6371,5236.3422,3.76,0.126,17540,"sklearn_hgb, d=4, iters=1000"
+seasonal_naive_168h,seasonal_naive,lag_168,3312.022,4523.9276,10.1803,10.085,0.5425,5.7124,6745.1926,0.0,0.0,17540,y(t-168)
+gbm_tda_pure,gbm,TDA Pure (13),5051.1033,6276.9462,17.1176,15.8238,0.1193,-1477.1604,10784.0337,2.04,0.122,17540,"sklearn_hgb, d=4, iters=1000"

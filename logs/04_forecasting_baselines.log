@@ -1,0 +1,154 @@
+Gradient-boosting backend: sklearn_hgb
+
+==============================================================================
+1. LOAD
+==============================================================================
+Rows: 145,392  columns: 50  |  H24: 31  H1: 33
+
+==============================================================================
+2. PHASE 3: CHRONOLOGICAL SPLIT
+==============================================================================
+split      start                 end  hours  eval_hours  years  summer_hours  winter_hours
+train 2002-01-15 2014-12-31 23:00:00 113616      113589  12.96         28704         27816
+  val 2015-01-01 2016-12-31 23:00:00  17544       17540   2.00          4416          4344
+ test 2017-01-01 2018-08-02 23:00:00  13896       13893   1.59          3720          3576
+
+Warm-up rows dropped (start of 2002): 336
+  [PASS] train ends before validation starts
+  [PASS] validation ends before test starts
+  [PASS] no gap train→val (1 h)
+  [PASS] no gap val→test (1 h)
+  [PASS] every split has summer and winter hours
+
+Note: features at the start of validation use load from the end of training (e.g. lag_168).
+That is legitimate — that load would be known at forecast time — and no TARGET from a later
+split is ever used to fit a model.
+  [saved table]  results/tables/split_summary.csv
+  [saved figure] results/figures/split_timeline.png
+
+High-demand threshold (train P95): 44,410 MW
+
+==============================================================================
+4. PHASE 4: MODELS (fit on train, evaluate on validation)
+==============================================================================
+  naive_24h                MAE  2137.0  RMSE  2935.9  MAPE  6.68%  R² 0.8073  fit    0.0s  ŷ = y(t−24)
+  seasonal_naive_168h      MAE  3312.0  RMSE  4523.9  MAPE 10.18%  R² 0.5425  fit    0.0s  ŷ = y(t−168)
+  naive_1h                 MAE  1087.0  RMSE  1400.4  MAPE  3.49%  R² 0.9562  fit    0.0s  ŷ = y(t−1)  [comparison only]
+  naive_1h_shape           MAE   360.3  RMSE   528.9  MAPE  1.15%  R² 0.9937  fit    0.0s  ŷ = y(t−1) + [y(t−24) − y(t−25)]  (no ML; sanity reference for H1)
+  ridge_h24                MAE  1778.2  RMSE  2348.5  MAPE  5.55%  R² 0.8767  fit    0.4s  alpha=100
+  ridge_h1                 MAE   184.3  RMSE   266.9  MAPE  0.58%  R² 0.9984  fit    0.4s  alpha=0.1
+  gbm_h24_full             MAE  1683.5  RMSE  2297.2  MAPE  5.23%  R² 0.8820  fit    4.1s  sklearn_hgb, depth=4, trees=1000, 31 feats
+  gbm_h24_compact          MAE  1648.8  RMSE  2277.3  MAPE  5.11%  R² 0.8841  fit    3.7s  sklearn_hgb, depth=4, trees=1000, 23 feats
+  gbm_h1                   MAE   227.6  RMSE   310.6  MAPE  0.71%  R² 0.9978  fit    6.3s  sklearn_hgb, depth=8, trees=1000, 33 feats
+
+Validation results (2015–2016, non-imputed hours):
+              model horizon         family      MAE     RMSE  MAPE_%  sMAPE_%    R2  bias_MW  MAE_peak_hours  skill_vs_seasonal_naive_%  skill_vs_naive_24h_%  fit_s  predict_s     n
+    gbm_h24_compact     H24            gbm 1648.840 2277.349   5.113    5.081 0.884 -121.713        3135.507                       50.2                  22.8   3.72      0.110 17540
+       gbm_h24_full     H24            gbm 1683.458 2297.170   5.233    5.202 0.882 -129.484        3185.617                       49.2                  21.2   4.13      0.125 17540
+          ridge_h24     H24          ridge 1778.174 2348.453   5.550    5.506 0.877 -210.056        3332.982                       46.3                  16.8   0.39      0.008 17540
+          naive_24h     H24          naive 2136.956 2935.882   6.678    6.674 0.807   -4.225        3326.484                       35.5                   0.0   0.00      0.000 17540
+seasonal_naive_168h     H24 seasonal_naive 3312.022 4523.928  10.180   10.085 0.543    5.712        6745.193                        0.0                 -55.0   0.00      0.000 17540
+           ridge_h1      H1          ridge  184.301  266.931   0.579    0.578 0.998   -8.543         252.846                       94.4                  91.4   0.42      0.004 17540
+             gbm_h1      H1            gbm  227.633  310.634   0.711    0.711 0.998  -10.975         422.215                       93.1                  89.3   6.28      0.130 17540
+     naive_1h_shape      H1          naive  360.266  528.930   1.152    1.154 0.994   -0.144         444.011                       89.1                  83.1   0.00      0.000 17540
+           naive_1h      H1          naive 1086.951 1400.356   3.492    3.493 0.956   -0.113        1247.354                       67.2                  49.1   0.00      0.000 17540
+  [saved table]  results/tables/forecast_results.csv
+
+Note: hyper-parameters and early stopping used validation, so validation scores of tuned
+models are slightly optimistic. The untouched test set gives the unbiased number later.
+
+==============================================================================
+5. ERROR BREAKDOWN (validation)
+==============================================================================
+MAE by season (MW):
+         seasonal_naive_168h  naive_24h  ridge_h24  gbm_h24_full  gbm_h24_compact
+month                                                                           
+Winter               3561.5     2328.2     1923.1        1860.9           1863.4
+Spring               2480.8     1777.3     1483.3        1366.3           1302.5
+Summer               4517.2     2562.0     2167.8        2166.3           2101.7
+Autumn               2685.3     1880.4     1538.0        1339.1           1327.4
+  [saved table]  results/tables/forecast_mae_by_season.csv
+
+==============================================================================
+6. MODEL SELECTION
+==============================================================================
+Lowest validation MAE (H24): gbm_h24_compact = 1648.8 MW
+Models within 2%: ['gbm_h24_compact']
+→ SELECTED: gbm_h24_compact
+
+Diebold–Mariano tests (absolute error, Newey–West lag 24; negative = model_1 better):
+        model_1             model_2  DM_stat      p_value  model_1_better
+gbm_h24_compact seasonal_naive_168h  -18.435 0.000000e+00            True
+gbm_h24_compact           naive_24h  -10.463 0.000000e+00            True
+gbm_h24_compact           ridge_h24   -5.071 3.962442e-07            True
+gbm_h24_compact        gbm_h24_full   -2.836 4.565656e-03            True
+
+Selected model beats seasonal naive significantly: True
+  [saved table]  results/tables/forecast_dm_tests.csv
+  [saved json]   results/tables/model_selection.json
+  [saved models] models/*.joblib (5 fitted models)
+  [saved data]   data\processed\val_predictions.csv.gz
+
+==============================================================================
+7. FIGURES
+==============================================================================
+  [saved figure] results/figures/actual_vs_predicted_winter_week.png
+  [saved figure] results/figures/actual_vs_predicted_summer_week.png
+  [saved figure] results/figures/actual_vs_predicted_high_demand_week.png
+  [saved figure] results/figures/actual_vs_predicted_month.png
+  [saved figure] results/figures/actual_vs_predicted_scatter.png
+  [saved figure] results/figures/residual_overview_validation.png
+  [saved figure] results/figures/forecast_model_comparison.png
+
+==============================================================================
+8. WALK-FORWARD BACKTEST 2011–2016 (test period never used)
+==============================================================================
+  2011: seasonal_naive_168h MAE 2847  naive_24h MAE 2081  ridge_h24 MAE 1630  gbm_h24_compact MAE 1494
+  2012: seasonal_naive_168h MAE 2785  naive_24h MAE 2097  ridge_h24 MAE 1672  gbm_h24_compact MAE 1649
+  2013: seasonal_naive_168h MAE 3317  naive_24h MAE 2109  ridge_h24 MAE 1712  gbm_h24_compact MAE 1581
+  2014: seasonal_naive_168h MAE 2991  naive_24h MAE 2349  ridge_h24 MAE 1775  gbm_h24_compact MAE 1627
+  2015: seasonal_naive_168h MAE 3301  naive_24h MAE 2189  ridge_h24 MAE 1807  gbm_h24_compact MAE 1642
+  2016: seasonal_naive_168h MAE 3323  naive_24h MAE 2085  ridge_h24 MAE 1743  gbm_h24_compact MAE 1634
+
+Backtest summary (mean ± sd over 6 yearly folds):
+                          MAE             RMSE         MAPE_%          R2      
+                        mean     std     mean     std   mean   std  mean   std
+model                                                                         
+gbm_h24_compact      1604.30   59.23  2225.76   75.67   4.96  0.24  0.88  0.01
+naive_24h            2151.63  104.37  2959.98  131.09   6.70  0.34  0.79  0.03
+ridge_h24            1723.21   65.37  2310.64   66.72   5.34  0.24  0.87  0.01
+seasonal_naive_168h  3094.16  249.83  4300.66  304.20   9.47  0.80  0.56  0.06
+
+Years where gbm_h24_compact beats ridge_h24: 6/6
+Years where gbm_h24_compact beats naive_24h: 6/6
+Years where gbm_h24_compact beats seasonal naive: 6/6
+Caveat: hyper-parameters were tuned on 2015–2016, so the 2015 and 2016 folds are slightly optimistic.
+  [saved table]  results/tables/forecast_walkforward.csv
+  [saved data]   data\processed\walkforward_predictions.csv.gz  (out-of-sample predictions 2011–2016)
+  [saved figure] results/figures/forecast_walkforward.png
+
+==============================================================================
+9. PHASE 3 + 4 SUMMARY
+==============================================================================
+split      start                 end  hours
+train 2002-01-15 2014-12-31 23:00:00 113616
+  val 2015-01-01 2016-12-31 23:00:00  17544
+ test 2017-01-01 2018-08-02 23:00:00  13896
+
+              model horizon      MAE     RMSE  MAPE_%    R2  skill_vs_seasonal_naive_%  skill_vs_naive_24h_%
+    gbm_h24_compact     H24 1648.840 2277.349   5.113 0.884                       50.2                  22.8
+       gbm_h24_full     H24 1683.458 2297.170   5.233 0.882                       49.2                  21.2
+          ridge_h24     H24 1778.174 2348.453   5.550 0.877                       46.3                  16.8
+          naive_24h     H24 2136.956 2935.882   6.678 0.807                       35.5                   0.0
+seasonal_naive_168h     H24 3312.022 4523.928  10.180 0.543                        0.0                 -55.0
+           ridge_h1      H1  184.301  266.931   0.579 0.998                       94.4                  91.4
+             gbm_h1      H1  227.633  310.634   0.711 0.998                       93.1                  89.3
+     naive_1h_shape      H1  360.266  528.930   1.152 0.994                       89.1                  83.1
+           naive_1h      H1 1086.951 1400.356   3.492 0.956                       67.2                  49.1
+
+SELECTED for residual analysis: gbm_h24_compact  (fitted on train only, frozen)
+Beats seasonal naive (DM p < 0.05): True  (p = 0.00e+00)
+Test set: NOT touched in this notebook.
+
+Done. Send back: full console output + split_timeline, forecast_model_comparison,
+actual_vs_predicted_* (4 windows + scatter), residual_overview_validation, forecast_walkforward.

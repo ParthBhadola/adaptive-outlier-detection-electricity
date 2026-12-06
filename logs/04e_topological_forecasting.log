@@ -1,0 +1,131 @@
+Gradient-boosting backend: sklearn_hgb
+
+==============================================================================
+1. LOAD CONVENTIONAL + TOPOLOGICAL FEATURES
+==============================================================================
+  [PASS] conv and tda indices identical
+  [PASS] conv and tda period_start identical
+  [PASS] timestamps sorted
+  [PASS] timestamps unique
+  [PASS] splits.json VAL_START match
+  [PASS] splits.json TEST_START match
+  [PASS] no warm-up NaNs in val or test
+  [PASS] every row tda_source_window_end <= target - 24h
+  [PASS] test rows excluded from development df
+
+Train rows: 113,593 (2002-01-15 23:00:00 -> 2014-12-31 23:00:00)
+Val rows  : 17,544 (eval_ok: 17,540)
+Train P95 high-demand threshold: 44,411 MW
+TDA features used (13): ['tda_h0_mean_persistence', 'tda_h0_max_persistence', 'tda_h0_total_persistence', 'tda_h0_persistence_entropy', 'tda_h1_count', 'tda_h1_mean_persistence', 'tda_h1_std_persistence', 'tda_h1_max_persistence', 'tda_h1_total_persistence', 'tda_h1_persistence_entropy', 'tda_h1_landscape_l1', 'tda_h1_landscape_l2', 'tda_h1_landscape_linf']
+Dropped zero-variance TDA column(s): ['tda_h0_count']
+
+==============================================================================
+2. CONTROLLED H24 FORECASTING ABLATION (VALIDATION 2015–2016)
+==============================================================================
+  seasonal_naive_168h          MAE 3312.02  RMSE 4523.93  sMAPE 10.09%  R2 0.5425  PeakMAE  6745.2  fit  0.00s  y(t-168)
+  naive_24h                    MAE 2136.96  RMSE 2935.88  sMAPE  6.67%  R2 0.8073  PeakMAE  3326.5  fit  0.00s  y(t-24)
+  ridge_conv                   MAE 1778.18  RMSE 2348.44  sMAPE  5.51%  R2 0.8767  PeakMAE  3332.6  fit  0.39s  alpha=100
+  ridge_conv_tda               MAE 1776.19  RMSE 2347.62  sMAPE  5.50%  R2 0.8768  PeakMAE  3302.8  fit  0.41s  alpha=100
+  gbm_conv_compact             MAE 1651.77  RMSE 2277.05  sMAPE  5.09%  R2 0.8841  PeakMAE  3156.8  fit  3.83s  sklearn_hgb, d=4, iters=1000
+  gbm_conv_full                MAE 1683.99  RMSE 2300.38  sMAPE  5.21%  R2 0.8817  PeakMAE  3165.8  fit  3.96s  sklearn_hgb, d=4, iters=1000
+  gbm_tda_pure                 MAE 5051.10  RMSE 6276.95  sMAPE 15.82%  R2 0.1193  PeakMAE 10784.0  fit  2.04s  sklearn_hgb, d=4, iters=1000
+  gbm_tda_cal                  MAE 2957.05  RMSE 3734.89  sMAPE  9.13%  R2 0.6882  PeakMAE  5236.3  fit  3.76s  sklearn_hgb, d=4, iters=1000
+  gbm_hybrid_compact           MAE 1704.36  RMSE 2323.47  sMAPE  5.26%  R2 0.8793  PeakMAE  3325.9  fit  4.59s  sklearn_hgb, d=4, iters=1000
+  gbm_hybrid_full              MAE 1734.40  RMSE 2346.03  sMAPE  5.36%  R2 0.8770  PeakMAE  3337.6  fit  7.07s  sklearn_hgb, d=8, iters=1000
+  gbm_hybrid_full_d4           MAE 1738.14  RMSE 2354.17  sMAPE  5.38%  R2 0.8761  PeakMAE  3303.0  fit  5.15s  matched depth=4
+  [saved table]  results/tables/topological_forecast_results.csv
+
+==============================================================================
+3. DIEBOLD-MARIANO TESTS (ABS ERROR, NEWEY-WEST LAG=24)
+==============================================================================
+           model_1             model_2   MAE_1   MAE_2  delta_MAE_1_minus_2  DM_stat  p_value  model_1_better_p05
+gbm_hybrid_compact    gbm_conv_compact 1704.36 1651.77                52.59   3.7137 0.000204               False
+   gbm_hybrid_full       gbm_conv_full 1734.40 1683.99                50.41   3.1749 0.001499               False
+gbm_hybrid_compact seasonal_naive_168h 1704.36 3312.02             -1607.66 -17.7755 0.000000                True
+gbm_hybrid_compact           naive_24h 1704.36 2136.96              -432.59  -9.3224 0.000000                True
+gbm_hybrid_compact          ridge_conv 1704.36 1778.18               -73.81  -2.8389 0.004527                True
+  gbm_conv_compact         gbm_tda_cal 1651.77 2957.05             -1305.27 -20.3187 0.000000                True
+    ridge_conv_tda          ridge_conv 1776.19 1778.18                -1.99  -0.6011 0.547764               False
+  [saved table]  results/tables/topological_dm_tests.csv
+
+==============================================================================
+4. COMPACT TOPOLOGY ABLATION (CONV COMPACT BASE, FIXED DEPTH)
+==============================================================================
+                      ablation  n_features  depth     MAE    RMSE  sMAPE_%     R2  MAE_peak_hours  delta_MAE_vs_conv  DM_stat_vs_conv  p_value_vs_conv  fit_s
+        Conventional (Compact)          23      4 1651.77 2277.05    5.091 0.8841         3156.85               0.00            0.000         1.000000   3.94
+             Conventional + H0          27      4 1681.53 2297.64    5.189 0.8820         3215.26              29.76            2.216         0.026672   4.03
+     Conventional + H1 summary          29      4 1696.52 2321.76    5.236 0.8795         3327.25              44.75            3.426         0.000612   4.47
+Conventional + H0 + H1 summary          33      4 1705.55 2328.37    5.263 0.8788         3385.94              53.78            3.595         0.000324   4.56
+  Conventional + H1 landscapes          26      4 1682.61 2322.75    5.196 0.8794         3306.10              30.84            2.686         0.007239   3.96
+  Full Hybrid (Conv + All TDA)          36      4 1704.36 2323.47    5.259 0.8793         3325.90              52.59            3.714         0.000204   4.75
+  [saved table]  results/tables/topology_ablation.csv
+
+==============================================================================
+5. FEATURE IMPORTANCE (HYBRID COMPACT, PERMUTATION ON VALIDATION)
+==============================================================================
+Grouped permutation importance (MAE increase on validation when permuted):
+          count       sum      mean  share_pct
+group                                         
+calendar     16   714.405    44.650      11.59
+lag           4  4843.654  1210.913      78.55
+rolling       3   370.357   123.452       6.01
+topology     13   238.011    18.309       3.86
+
+Top 15 features + all topology features:
+                   feature    group  mae_importance_mean  mae_importance_std
+                    lag_24      lag             4537.629              11.468
+       rolling_mean_24_h24  rolling              279.952               6.685
+               day_of_week calendar              217.582               5.896
+                   lag_168      lag              179.011               5.755
+                   doy_cos calendar              111.052               3.023
+                   doy_sin calendar              104.083               2.324
+                   lag_336      lag               89.101               1.976
+               day_of_year calendar               65.115               1.714
+                  hour_cos calendar               64.292               3.774
+   tda_h1_mean_persistence topology               56.555               2.052
+    tda_h0_max_persistence topology               54.105               2.688
+                   dow_sin calendar               52.011               3.871
+        rolling_std_24_h24  rolling               46.098               1.717
+      rolling_mean_168_h24  rolling               44.307               1.691
+                    lag_48      lag               37.914               2.633
+    tda_h1_max_persistence topology               29.210               2.382
+              tda_h1_count topology               24.438               1.861
+     tda_h1_landscape_linf topology               20.752               1.111
+tda_h0_persistence_entropy topology               20.000               1.827
+   tda_h0_mean_persistence topology               10.076               0.853
+tda_h1_persistence_entropy topology                9.449               2.334
+  tda_h1_total_persistence topology                7.562               0.621
+       tda_h1_landscape_l1 topology                3.871               1.839
+    tda_h1_std_persistence topology                1.569               0.636
+       tda_h1_landscape_l2 topology                0.422               1.519
+  tda_h0_total_persistence topology                0.000               0.000
+  [saved table]  results/tables/topological_feature_importance.csv
+  [saved figure] results/figures/topological_feature_importance.png
+
+==============================================================================
+6. PARAMETER SENSITIVITY EXPERIMENT (STRIDE = 24h ON TRAIN+VAL)
+==============================================================================
+  W=168, tau=14, m=5, zscore                     MAE 1692.90  delta +43.36  DM p=0.007  tda 25.8s
+  W=336, tau=14, m=5, zscore (primary, s=24h)    MAE 1698.38  delta +48.84  DM p=0.001  tda 96.4s
+  W=672, tau=14, m=5, zscore                     MAE 1751.97  delta +102.43  DM p=0.000  tda 420.8s
+  W=336, tau=6, m=5, zscore                      MAE 1708.45  delta +58.90  DM p=0.001  tda 107.3s
+  W=336, tau=14, m=4, zscore                     MAE 1694.10  delta +44.56  DM p=0.014  tda 101.4s
+  W=336, tau=14, m=5, raw                        MAE 1695.74  delta +46.19  DM p=0.004  tda 115.9s
+  [saved table]  results/tables/tda_parameter_sensitivity.csv
+
+==============================================================================
+7. FORECAST VISUALIZATIONS (CONVENTIONAL vs HYBRID)
+==============================================================================
+  [saved figure] results/figures/forecast_baseline_vs_tda.png
+  [saved figure] results/figures/forecast_error_comparison.png
+
+==============================================================================
+8. SUMMARY & FREEZE RECORD
+==============================================================================
+Primary Comparison (GBM Conv Compact vs GBM Conv Compact + TDA):
+  GBM Conv Compact MAE : 1651.77 MW
+  GBM Hybrid MAE       : 1704.36 MW  (delta = +52.59 MW)
+  Diebold-Mariano stat : 3.7137, p = 2.0424e-04
+  Statistically better (p < 0.05): False
+  Test period (2017–2018): UNTOUCHED.
+  [saved json]   results/experiments/phase4e_topological_forecasting.json

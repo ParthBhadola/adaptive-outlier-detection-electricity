@@ -1,0 +1,65 @@
+
+==============================================================================
+1. LOAD & VERIFY ALIGNMENT (LOAD + TDA + WEATHER)
+==============================================================================
+  [PASS] Exact 1:1 index & period_start alignment across load, TDA, and weather (145,392 rows)
+  Train weather correlations with PJME_MW: Temp r=0.257, CDD r=0.678, HDD r=-0.040
+
+==============================================================================
+2. WEATHER + TDA CONTROLLED ABLATION (VAL 2015–2016 & TEST 2017–2018)
+==============================================================================
+  [saved table]  results/tables/phase9_weather_ablation.csv
+Note: 'Load only' is refitted here on the rows shared by ALL configurations (TDA + weather
+warm-up removed), so it can differ by a few MW from the Phase 4 frozen model's MAE.
+
+Validation (2015–2016):
+                                              model       weather_mode  n_features     MAE    RMSE  MAPE_%     R2  MAE_peak_hours  fit_s
+                                          Load only               none          23 1651.77 2277.05   5.122 0.8841         3156.85   3.72
+                                         Load + TDA               none          36 1704.36 2323.47   5.289 0.8793         3325.90   4.35
+                   Load + Weather (Causal <= t-24h)         causal_obs          34 1564.95 2161.69   4.840 0.8955         3141.36   4.19
+             Load + Weather (Causal <= t-24h) + TDA         causal_obs          47 1609.72 2212.43   4.987 0.8906         3192.68   4.92
+      Load + Weather (Simulated forecast, 2C error) simulated_forecast          44 1106.38 1511.43   3.430 0.9489         2118.97   4.95
+Load + Weather (Simulated forecast, 2C error) + TDA simulated_forecast          57 1130.98 1557.32   3.503 0.9458         2215.15   5.14
+          Load + Weather (ORACLE at t, upper bound) oracle_upper_bound          44  763.94 1003.49   2.421 0.9775         1107.91   5.05
+    Load + Weather (ORACLE at t, upper bound) + TDA oracle_upper_bound          57  761.37 1003.21   2.411 0.9775         1082.38   5.33
+
+Held-out Test (2017–2018):
+                                              model       weather_mode  n_features     MAE    RMSE  MAPE_%     R2  MAE_peak_hours  fit_s
+                                          Load only               none          23 1876.81 2514.41   5.953 0.8314         3135.08   3.72
+                                         Load + TDA               none          36 1956.05 2602.14   6.221 0.8194         3372.91   4.35
+                   Load + Weather (Causal <= t-24h)         causal_obs          34 1765.87 2358.65   5.575 0.8516         3097.86   4.19
+             Load + Weather (Causal <= t-24h) + TDA         causal_obs          47 1834.23 2436.37   5.829 0.8417         3051.69   4.92
+      Load + Weather (Simulated forecast, 2C error) simulated_forecast          44 1231.22 1612.05   3.907 0.9307         2313.75   4.95
+Load + Weather (Simulated forecast, 2C error) + TDA simulated_forecast          57 1264.00 1666.82   4.005 0.9259         2438.84   5.14
+          Load + Weather (ORACLE at t, upper bound) oracle_upper_bound          44  881.18 1133.54   2.833 0.9657         1269.28   5.05
+    Load + Weather (ORACLE at t, upper bound) + TDA oracle_upper_bound          57  874.99 1131.94   2.808 0.9658         1271.81   5.33
+
+==============================================================================
+3. DIEBOLD-MARIANO TESTS & WEATHER+TDA IMPORTANCE
+==============================================================================
+           split                                             model_1                                       model_2   MAE_1   MAE_2  delta_MAE  DM_stat      p_value  model_1_better_p05
+ val (2015-2016)                    Load + Weather (Causal <= t-24h)                                     Load only 1564.95 1651.77     -86.83   -5.887 3.921026e-09                True
+ val (2015-2016)              Load + Weather (Causal <= t-24h) + TDA              Load + Weather (Causal <= t-24h) 1609.72 1564.95      44.78    3.741 1.836298e-04               False
+ val (2015-2016)       Load + Weather (Simulated forecast, 2C error)                                     Load only 1106.38 1651.77    -545.40  -16.831 0.000000e+00                True
+ val (2015-2016) Load + Weather (Simulated forecast, 2C error) + TDA Load + Weather (Simulated forecast, 2C error) 1130.98 1106.38      24.60    3.196 1.392266e-03               False
+ val (2015-2016)           Load + Weather (ORACLE at t, upper bound)                                     Load only  763.94 1651.77    -887.83  -24.455 0.000000e+00                True
+ val (2015-2016)     Load + Weather (ORACLE at t, upper bound) + TDA     Load + Weather (ORACLE at t, upper bound)  761.37  763.94      -2.57   -0.796 4.261136e-01               False
+test (2017-2018)                    Load + Weather (Causal <= t-24h)                                     Load only 1765.87 1876.81    -110.94   -6.021 1.736410e-09                True
+test (2017-2018)              Load + Weather (Causal <= t-24h) + TDA              Load + Weather (Causal <= t-24h) 1834.23 1765.87      68.37    3.995 6.475125e-05               False
+test (2017-2018)       Load + Weather (Simulated forecast, 2C error)                                     Load only 1231.22 1876.81    -645.59  -16.527 0.000000e+00                True
+test (2017-2018) Load + Weather (Simulated forecast, 2C error) + TDA Load + Weather (Simulated forecast, 2C error) 1264.00 1231.22      32.78    3.280 1.039307e-03               False
+test (2017-2018)           Load + Weather (ORACLE at t, upper bound)                                     Load only  881.18 1876.81    -995.63  -22.802 0.000000e+00                True
+test (2017-2018)     Load + Weather (ORACLE at t, upper bound) + TDA     Load + Weather (ORACLE at t, upper bound)  874.99  881.18      -6.19   -1.552 1.206911e-01               False
+  [saved table]  results/tables/phase9_weather_dm_tests.csv
+  Largest Load-only error at period_start 2016-09-10 13:00:00: +13635 MW -> simulated forecast +6731 MW, oracle +3108 MW
+  Largest Load-only error at period_start 2016-09-10 15:00:00: +12822 MW -> simulated forecast +6774 MW, oracle +2442 MW
+  Largest Load-only error at period_start 2016-09-10 14:00:00: +12633 MW -> simulated forecast +6517 MW, oracle +2741 MW
+
+Grouped permutation importance share (%) — Load + Weather (simulated forecast) + TDA:
+group
+load_lag_roll    63.99
+weather          21.29
+calendar         13.93
+topology          0.79
+  [saved figure] results/figures/phase9_weather_integration.png
+  [saved json]   results/experiments/phase9_weather_integration.json

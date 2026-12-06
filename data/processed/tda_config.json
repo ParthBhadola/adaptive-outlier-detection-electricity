@@ -1,0 +1,39 @@
+{
+  "window_size": 336,
+  "delay_tau": 14,
+  "embedding_dimension": 5,
+  "normalization": "zscore",
+  "homology_dimensions": [
+    0,
+    1
+  ],
+  "landscape_steps": 250,
+  "library": "ripser+persim",
+  "library_versions": {
+    "ripser": "0.6.15",
+    "persim": "0.4.3"
+  },
+  "stride_hours": 6,
+  "forecast_horizon": 24,
+  "n_windows_computed": 24177,
+  "avg_single_core_ms": 65.55,
+  "total_runtime_s": 419.09,
+  "warmup_rows": 359,
+  "features": [
+    "tda_h0_count",
+    "tda_h0_mean_persistence",
+    "tda_h0_max_persistence",
+    "tda_h0_total_persistence",
+    "tda_h0_persistence_entropy",
+    "tda_h1_count",
+    "tda_h1_mean_persistence",
+    "tda_h1_std_persistence",
+    "tda_h1_max_persistence",
+    "tda_h1_total_persistence",
+    "tda_h1_persistence_entropy",
+    "tda_h1_landscape_l1",
+    "tda_h1_landscape_l2",
+    "tda_h1_landscape_linf"
+  ],
+  "random_seed": 42
+}

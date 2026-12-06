@@ -1,0 +1,57 @@
+
+==============================================================================
+1. LOAD DATA & COMPUTE TRAIN P99 THRESHOLD
+==============================================================================
+Extreme threshold Q0.99 (TRAIN ONLY 2002-2014): 51,440.5 MW
+
+==============================================================================
+2. MULTI-HORIZON EARLY WARNING MODELS (CONV vs CONV + TDA)
+==============================================================================
+  [saved table]  results/tables/phase11_early_warning_results.csv
+  [saved table]  results/tables/phase11_tda_gain_bootstrap.csv
+
+Test PR-AUC gain of Conv+TDA over Conv (one-week block bootstrap, 95 % CI):
+ horizon_h  model  test_pr_auc_conv  test_pr_auc_conv_tda  diff_ci95_low  diff_ci95_high  n_test_episodes
+         1 logreg            0.9862                0.9830        -0.0156          0.0045               12
+         1    gbm            0.9840                0.9817        -0.0304          0.0035               12
+         6 logreg            0.7359                0.7467        -0.0103          0.0237               12
+         6    gbm            0.7736                0.7311        -0.1469          0.0102               12
+        12 logreg            0.4919                0.5201        -0.0112          0.0706               12
+        12    gbm            0.5385                0.3791        -0.2790          0.0184               12
+        24 logreg            0.4647                0.4657        -0.0206          0.0180               12
+        24    gbm            0.3386                0.3392        -0.0672          0.0534               12
+
+Held-out TEST (2017–2018) Early Warning Summary (GBM):
+ horizon_h     features  n_events_hours  pr_auc  roc_auc  precision  recall     f1  event_recall_timely  mean_lead_to_onset_h  false_warn_per_mo   brier     ece
+         1 Conventional              59  0.9840   0.9999     0.9322  0.9322 0.9322               1.0000                  0.83               0.21 0.00043 0.00033
+         1   Conv + TDA              59  0.9817   0.9999     0.9818  0.9153 0.9474               1.0000                  0.83               0.05 0.00042 0.00059
+         6 Conventional              59  0.7736   0.9983     0.5465  0.7966 0.6483               1.0000                  5.42               2.05 0.00190 0.00091
+         6   Conv + TDA              59  0.7311   0.9978     0.6061  0.6780 0.6400               0.8333                  5.30               1.37 0.00207 0.00073
+        12 Conventional              59  0.5385   0.9945     0.3300  0.5593 0.4151               0.5833                 11.14               3.53 0.00319 0.00203
+        12   Conv + TDA              59  0.3791   0.9932     0.2750  0.5593 0.3687               0.4167                 11.80               4.58 0.00353 0.00245
+        24 Conventional              59  0.3386   0.9885     0.2700  0.4576 0.3396               0.5000                 23.50               3.84 0.00360 0.00223
+        24   Conv + TDA              59  0.3392   0.9880     0.2346  0.6441 0.3439               0.6667                 23.25               6.52 0.00353 0.00190
+
+Naive baselines on TEST:
+ horizon_h            features  pr_auc     f1  event_recall_timely  mean_lead_to_onset_h
+         1     persistence y_t  0.8944 0.8062               1.0000                  0.42
+         1 same hour yesterday  0.3879 0.3119               0.1667                  0.00
+         6     persistence y_t  0.0727 0.1133               0.7500                  3.22
+         6 same hour yesterday  0.3879 0.3119               0.2500                  5.00
+        12     persistence y_t  0.0053 0.0021               0.0833                 12.00
+        12 same hour yesterday  0.3879 0.3119               0.2500                 11.00
+        24     persistence y_t  0.3871 0.3119               0.2500                 23.00
+        24 same hour yesterday  0.3871 0.3119               0.2500                 23.00
+
+Validation (2015–2016) Early Warning Summary (GBM):
+ horizon_h     features  n_events_hours  pr_auc  roc_auc  precision  recall     f1  event_recall_timely  false_warn_per_mo   brier     ece
+         1 Conventional             132  0.9836   0.9999     0.9470  0.9470 0.9470               0.9333               0.29 0.00078 0.00057
+         1   Conv + TDA             132  0.9771   0.9998     0.9375  0.9091 0.9231               0.9333               0.33 0.00100 0.00078
+         6 Conventional             132  0.6954   0.9972     0.6190  0.7879 0.6933               0.9667               2.67 0.00368 0.00167
+         6   Conv + TDA             132  0.7152   0.9971     0.6791  0.6894 0.6842               0.8333               1.79 0.00370 0.00200
+        12 Conventional             132  0.4856   0.9936     0.4620  0.6439 0.5380               0.6667               4.12 0.00528 0.00288
+        12   Conv + TDA             132  0.4569   0.9929     0.4405  0.5606 0.4933               0.7333               3.91 0.00551 0.00346
+        24 Conventional             132  0.4107   0.9909     0.3973  0.6591 0.4957               0.7333               5.50 0.00582 0.00291
+        24   Conv + TDA             132  0.3657   0.9898     0.3282  0.6515 0.4365               0.7667               7.33 0.00587 0.00363
+  [saved figure] results/figures/phase11_early_warning.png
+  [saved json]   results/experiments/phase11_early_warning.json

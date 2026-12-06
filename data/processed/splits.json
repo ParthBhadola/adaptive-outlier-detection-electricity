@@ -1,0 +1,6 @@
+{
+  "train_end_exclusive": "2015-01-01 00:00:00",
+  "val_end_exclusive": "2017-01-01 00:00:00",
+  "split_on": "period_start = Datetime - 1h",
+  "eval_mask": "not is_imputed and not is_dup_averaged"
+}

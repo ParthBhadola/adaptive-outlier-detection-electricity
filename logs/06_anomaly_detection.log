@@ -1,0 +1,47 @@
+
+==============================================================================
+1. LOAD RESIDUALS & TOPOLOGY FEATURES
+==============================================================================
+Loaded aligned residual+TDA rows: 145,056  (2002-01-15 00:00:00 -> 2018-08-02 23:00:00)
+
+==============================================================================
+2. CONVENTIONAL RESIDUAL DETECTORS
+==============================================================================
+Validation residual calibration: mean=-121.71 MW, std=2274.16 MW
+
+==============================================================================
+3. TOPOLOGICAL STRUCTURAL-CHANGE SCORES
+==============================================================================
+Common landscape grid (from 300 train windows): [0.0, 3.141]
+Extracted 5,365 H1 diagrams/landscapes in 81.30s
+Computed 5,364 consecutive H1 Wasserstein distances in 1321.58s
+
+==============================================================================
+4. DETECTOR COMPARISON (THRESHOLDS CALIBRATED ON VALIDATION P99)
+==============================================================================
+                      detector                 column  val_P99_threshold  val_alert_pct  test_alert_pct  val_spearman_vs_abs_err  test_spearman_vs_abs_err  val_agreement_with_top1pct_err_24h  test_agreement_with_top1pct_err_24h
+            Residual: Static Z         score_static_z             3.3024           1.00            1.19                   0.9909                    0.9933                              0.9886                               0.9455
+    Residual: Rolling Z (168h)        score_rolling_z             3.2671           0.99            0.99                   0.5899                    0.6454                              0.4885                               0.4638
+  Residual: Rolling MAD (168h)      score_rolling_mad             4.1390           0.99            1.33                   0.5822                    0.6104                              0.3563                               0.5514
+                Residual: EWMA             score_ewma             8.8145           1.00            1.02                   0.7659                    0.7764                              0.9886                               0.8592
+               Residual: CUSUM            score_cusum            89.5461           0.99            1.70                   0.3858                    0.3578                              0.6667                               0.1949
+    Residual: Isolation Forest        score_isoforest             0.0000           1.00            1.63                   0.5777                    0.6452                              0.9375                               0.8805
+  Topology: |d H1 total pers.|        topo_d_h1_total             1.5324           1.03            1.43                  -0.0012                    0.0341                              0.1333                               0.1212
+ Topology: |d H1 landscape L1|    topo_d_landscape_l1             0.2910           1.03            1.61                   0.0283                    0.0400                              0.1333                               0.1300
+    Topology: |d H1 max pers.|          topo_d_h1_max             0.2811           1.03            1.17                   0.0454                    0.0965                              0.0333                               0.1358
+Topology: H1 landscape L2 dist topo_landscape_l2_dist             1.8749           1.03            1.38                   0.0130                    0.0849                              0.0667                               0.1771
+ Topology: H1 Wasserstein dist    topo_h1_wasserstein             6.0533           1.03            1.47                   0.0305                    0.0959                              0.1333                               0.1471
+   Topology: Multivar Z change        topo_multivar_z             2.6684           1.03            1.68                  -0.0069                    0.0452                              0.0333                               0.1709
+
+CAVEAT: there are no anomaly labels for real data. Spearman and 'agreement' columns compare
+each score with |residual|, which residual detectors are built from (circular), so they are
+descriptive only. Low agreement of topology scores does NOT show they are complementary;
+detection ability is measured only on labelled synthetic anomalies in Phase 7.
+  [saved table]  results/tables/phase6_detector_comparison.csv
+  [saved data]   data\processed\phase6_anomaly_scores.csv.gz  (31848, 20)
+
+==============================================================================
+5. PLOT TOPOLOGY CHANGE SCORE vs RESIDUAL DETECTORS
+==============================================================================
+  [saved figure] results/figures/topology_change_score.png
+  [saved json]   results/experiments/phase6_anomaly_detection.json

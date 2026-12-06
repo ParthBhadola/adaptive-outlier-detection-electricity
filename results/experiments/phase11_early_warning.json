@@ -1,0 +1,12 @@
+{
+  "experiment_id": "phase11_topological_early_warning",
+  "timestamp": "2026-12-06T19:19:39.786448",
+  "q99_train_MW": 51440.490000000005,
+  "horizons": [
+    1,
+    6,
+    12,
+    24
+  ],
+  "random_seed": 42
+}

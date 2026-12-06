@@ -1,0 +1,12 @@
+{
+  "experiment_id": "phase8_drift_topology_analysis",
+  "timestamp": "2026-12-06T19:13:02.212075",
+  "pelt_penalty_rule": "2*log(n)*(1+rho)/(1-rho) on deseasonalised z-series",
+  "deseasonalising": "OLS on 3 annual harmonics + weekday + holiday, fitted 2011-2014",
+  "oos_2017_2018": "yearly expanding walk-forward refits (not the 2014-frozen model)",
+  "pelt_min_segment_days": 90,
+  "page_hinkley_delta": 0.25,
+  "page_hinkley_lambda": "max(15.0, largest PH statistic in 2011-2014 calibration)",
+  "n_days": 2771,
+  "random_seed": 42
+}

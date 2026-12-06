@@ -1,0 +1,59 @@
+{
+  "experiment_id": "phase4e_topological_forecasting",
+  "timestamp": "2026-12-06T18:44:41.298437",
+  "data_period": "train 2002-01-16..2014-12-31, val 2015-01-01..2016-12-31 (test untouched)",
+  "tda_config": {
+    "window_size": 336,
+    "delay_tau": 14,
+    "embedding_dimension": 5,
+    "normalization": "zscore",
+    "homology_dimensions": [
+      0,
+      1
+    ],
+    "landscape_steps": 250,
+    "library": "ripser+persim",
+    "library_versions": {
+      "ripser": "0.6.15",
+      "persim": "0.4.3"
+    },
+    "stride_hours": 6,
+    "forecast_horizon": 24,
+    "n_windows_computed": 24177,
+    "avg_single_core_ms": 65.55,
+    "total_runtime_s": 419.09,
+    "warmup_rows": 359,
+    "features": [
+      "tda_h0_count",
+      "tda_h0_mean_persistence",
+      "tda_h0_max_persistence",
+      "tda_h0_total_persistence",
+      "tda_h0_persistence_entropy",
+      "tda_h1_count",
+      "tda_h1_mean_persistence",
+      "tda_h1_std_persistence",
+      "tda_h1_max_persistence",
+      "tda_h1_total_persistence",
+      "tda_h1_persistence_entropy",
+      "tda_h1_landscape_l1",
+      "tda_h1_landscape_l2",
+      "tda_h1_landscape_linf"
+    ],
+    "random_seed": 42
+  },
+  "gbm_backend": "sklearn_hgb",
+  "primary_comparison": {
+    "conv_compact_MAE": 1651.7724281454946,
+    "hybrid_compact_MAE": 1704.3622112555024,
+    "delta_MAE": 52.5898,
+    "dm_stat": 3.7137,
+    "dm_p_value": 0.00020423977144967687,
+    "hybrid_significantly_better": false
+  },
+  "packages": {
+    "ripser": "0.6.15",
+    "persim": "0.4.3",
+    "scikit-learn": "1.9.1"
+  },
+  "random_seed": 42
+}

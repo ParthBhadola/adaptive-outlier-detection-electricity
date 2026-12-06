@@ -1,0 +1,51 @@
+
+==============================================================================
+1. LOAD CLEAN DATA & FROZEN MODEL
+==============================================================================
+Calibration 2015: clean residual mean=-123.3 MW, std=2242.3 MW  -> evaluated on corrupted 2016
+Calibration 2016: clean residual mean=-120.1 MW, std=2305.4 MW  -> evaluated on corrupted 2015
+Common landscape grid fixed from 300 train windows: [0, 3.141]
+
+==============================================================================
+2. CLEAN TOPOLOGY + CALIBRATION PER FOLD
+==============================================================================
+Clean topology: 6,096 windows in 94.4s
+
+==============================================================================
+3. INJECT, DETECT AND SCORE (2-FOLD OUT-OF-SAMPLE, MULTI-SEED)
+==============================================================================
+  seed  1/2: 30 episodes, 3,396 windows recomputed (52s elapsed)
+  seed  2/2: 30 episodes, 3,345 windows recomputed (102s elapsed)
+
+==============================================================================
+4. RESULTS
+==============================================================================
+  [saved table]  results/tables/topology_anomaly_results.csv
+  [saved table]  results/tables/topology_anomaly_results_per_run.csv
+Overall (2 seeds x 2 folds = 4 runs; 60 episodes per detector):
+               detector  precision_mean  recall_mean  f1_mean  pr_auc_mean  pr_auc_std  false_alarms_per_month_mean  event_recall_mean  event_recall_ci_low  event_recall_ci_high  mean_delay_h_mean
+       Isolation Forest           0.692        0.471    0.559        0.606       0.091                        6.105              0.800                0.682                 0.882              3.250
+               Static Z           0.682        0.410    0.511        0.536       0.065                        5.518              0.733                0.610                 0.829              3.612
+            Rolling MAD           0.668        0.388    0.487        0.519       0.120                        5.844              0.717                0.592                 0.815              4.027
+              Rolling Z           0.542        0.289    0.377        0.417       0.127                        6.831              0.733                0.610                 0.829              2.502
+                   EWMA           0.606        0.238    0.339        0.358       0.071                        4.669              0.300                0.199                 0.425              9.717
+  Combined (MAD + Topo)           0.428        0.396    0.408        0.341       0.066                       14.628              0.750                0.628                 0.842              3.090
+  Topology (Multivar Z)           0.213        0.167    0.187        0.126       0.065                       17.097              0.383                0.271                 0.510              4.267
+                  CUSUM           0.607        0.049    0.072        0.100       0.021                        5.491              0.117                0.058                 0.222             18.042
+Topology (Landscape L2)           0.027        0.007    0.010        0.054       0.004                        6.748              0.033                0.009                 0.114              8.000
+
+Pooled event recall by anomaly type:
+subset                   level_shift  negative_drop  positive_spike   ramp  variance_burst
+detector                                                                                  
+CUSUM                          0.417          0.000           0.000  0.083           0.083
+Combined (MAD + Topo)          0.750          0.667           0.750  0.750           0.833
+EWMA                           0.667          0.000           0.000  0.667           0.167
+Isolation Forest               0.917          0.750           0.667  0.667           1.000
+Rolling MAD                    0.833          0.500           0.750  0.750           0.750
+Rolling Z                      0.833          0.667           0.750  0.583           0.833
+Static Z                       0.833          0.750           0.583  0.667           0.833
+Topology (Landscape L2)        0.083          0.000           0.000  0.083           0.000
+Topology (Multivar Z)          0.583          0.333           0.083  0.167           0.750
+  [saved data]   data\processed\phase7_synthetic_benchmark.csv.gz (seed 0)
+  [saved figure] results/figures/phase7_synthetic_anomaly_evaluation.png
+  [saved json]   results/experiments/phase7_synthetic_anomaly.json
